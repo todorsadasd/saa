@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b1c">
+<title>Новогодишна изненада за теб 🎆</title>
+<meta name="description" content="Докосни звездата и виж какво ще стане ✨">
+<link rel="canonical" href="https://plantasdecasas.com/x28/%D0%9F%D0%B5%D1%82%D1%8F?s2=4p3mx">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vivatok">
+<meta property="og:title" content="Новогодишна изненада за теб 🎆">
+<meta property="og:description" content="Докосни звездата и виж какво ще стане ✨">
+<meta property="og:url" content="https://plantasdecasas.com/x28/%D0%9F%D0%B5%D1%82%D1%8F?s2=4p3mx">
+<meta property="og:image" content="https://plantasdecasas.com/x28/og4.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+html,body{margin:0;height:100%;background:#050b1c;overflow:hidden;-webkit-tap-highlight-color:transparent;touch-action:none;overscroll-behavior:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#fff;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;left:0;top:0;display:block;opacity:0;transition:opacity 1.2s}
+.go canvas{opacity:1}
+#load{position:fixed;left:0;right:0;top:44%;text-align:center;font-size:44px;animation:pulse 1.2s ease-in-out infinite}
+.go #load{display:none}
+.t{position:fixed;left:0;right:0;margin:0;padding:0 22px;text-align:center;pointer-events:none;opacity:0;transition:opacity .8s;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.t.on{opacity:1}
+#intro{top:6%;text-wrap:balance;font-size:min(5.6vw,24px);line-height:1.3;font-weight:600}
+#intro b{display:block;margin-bottom:6px;font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:700;line-height:1.05;color:#ffd66b;text-shadow:0 0 22px rgba(255,160,30,.75),0 3px 10px rgba(0,0,0,.9);overflow-wrap:anywhere}
+#hint,#ring{position:fixed;left:0;top:0;pointer-events:none;opacity:0;transition:opacity .6s}
+#hint span{position:absolute;left:-120px;width:240px;text-align:center;font-size:17px;font-weight:700;color:#ffe9a8;text-shadow:0 2px 10px rgba(0,0,0,.9)}
+#hint.on{opacity:1}
+#ring.on{opacity:1}
+#ring i{position:absolute;left:-34px;top:-34px;width:64px;height:64px;border:2px solid #ffe9a8;border-radius:50%;animation:ring 1.5s ease-out infinite}
+@keyframes ring{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes pulse{50%{opacity:.45}}
+#msg{top:3.2%}
+#msg h1{margin:0;font:italic 700 min(10.5vw,5.6vh) Georgia,"Times New Roman",serif;color:#ffe08a;line-height:1.1}
+#msg p{margin:1px 0 0;font-size:min(4.4vw,2.4vh);color:#fff}
+#msg .m{max-width:19em;margin:.25em auto .3em;font-size:min(5.3vw,2.9vh);line-height:1.22;font-weight:600;text-wrap:balance}
+#share{position:fixed;left:0;right:0;bottom:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(6,14,32,.94);border-radius:22px 22px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.45);transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+#share.on{transform:none}
+#share div{max-width:440px;margin:0 auto}
+#share p{margin:0 0 10px;text-align:center;font-size:16px;font-weight:600}
+#nome,#nome2{box-sizing:border-box;width:100%;height:50px;margin:0 0 10px;padding:0 16px;border:2px solid rgba(255,255,255,.25);border-radius:14px;background:rgba(255,255,255,.1);color:#fff;font-size:18px;text-align:center;outline:none;-webkit-user-select:text;user-select:text}
+#nome::placeholder,#nome2::placeholder{color:rgba(255,255,255,.55)}
+#nome:focus,#nome2:focus{border-color:#ffd66b}
+#nome.no,#nome2.no{animation:no .35s}
+@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#ver,#ver2,#enviar,#face{display:block;box-sizing:border-box;width:100%;height:54px;line-height:54px;text-align:center;text-decoration:none;border:0;border-radius:14px;font-size:18px;font-weight:700;cursor:pointer}
+#ver,#ver2{background:linear-gradient(#ffe08a,#ffb62e);color:#3a1d00}
+#lpform{position:fixed;left:12px;right:12px;top:max(12px,3%);max-width:440px;margin:0 auto;padding:14px 14px 16px;border-radius:20px;background:rgba(6,14,32,.9);box-shadow:0 8px 30px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility .3s}
+#lpform.on{opacity:1;visibility:visible;transform:none}
+#lpform p{margin:0 0 10px;text-align:center;font-size:min(5.4vw,21px);line-height:1.25;font-weight:700;text-wrap:balance}
+#lpform b{color:#ffd66b}
+#nome2{background:rgba(255,255,255,.16);border-color:#ffd66b}
+#enviar,#face{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:60px;line-height:1.1;font-size:clamp(16px,4.8vw,20px);color:#fff}
+#enviar{flex:1.25;background:#25d366;--halo:rgba(37,211,102,.7)}
+#face{flex:1;background:#3b5998;--halo:rgba(80,131,232,.7)}
+#share .row svg{width:23px;height:23px;fill:currentColor;flex:none}
+#share .row a:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+  #share.on.ok .row a{animation:share-pulse 2s infinite}
+  @keyframes share-pulse{0%{transform:scale(.98);box-shadow:0 0 0 0 var(--halo)}70%{transform:scale(1);box-shadow:0 0 0 10px transparent}100%{transform:scale(.98);box-shadow:0 0 0 0 transparent}}
+}
+#share .row{display:flex;gap:10px}
+#ver:active,#ver2:active,#enviar:active,#face:active{transform:scale(.98)}
+#share .b,#share.ok .a{display:none}
+#share.ok .b{display:block}
+#share .b p{line-height:1.35}
+
+#share .name-fields{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px;max-width:420px}
+#share .name-fields #nome{height:50px;margin:0;background:#fff;color:#172343;border:2px solid #93abca;font-weight:700;text-align:left;min-width:0}
+#share .name-fields #nome::placeholder{color:#465670}
+#share .name-fields #ver,#share .name-fields #enviar{width:100%;height:50px;line-height:46px;margin:0;background:#168344;color:white;border:2px solid #092b18;border-radius:10px;text-align:center;font-size:18px;font-weight:800;box-shadow:0 2px 0 #092b18}
+#share .name-pointers{text-align:center;font-size:30px;line-height:1.2;margin:0 auto 6px}
+#share:focus-within .name-pointers{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){.name-pointers{animation:name-point 1.4s ease-in-out infinite}@keyframes name-point{50%{transform:translateY(3px) scale(1.06)}}}
+#share .row.s2-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:440px}
+#share.on.ok .row.s2-grid a{box-sizing:border-box;display:flex;width:100%;min-width:0;height:56px;justify-content:center;align-items:center;gap:6px;line-height:1.1;font-weight:700;font-size:clamp(15px,4.75vw,19px);letter-spacing:-.35px;border-radius:14px;animation:none;color:white;text-decoration:none;box-shadow:inset 0 1px #fff2,0 3px 6px #0002}
+#share .row.s2-grid svg{height:auto;width:clamp(19px,6vw,24px);flex:none}
+#share .s2-grid #enviar{background:#0b8948}
+#share .s2-grid #face{background:#345da8}
+#s2-messenger{background:linear-gradient(125deg,#036bea,#5d45e9 55%,#b72995)}
+#s2-sms{background:#147685}
+#s2-viber{background:#6851b7}
+#share .s2-grid #enviar[data-channel=kakao]{background:#fee500;color:#191919}
+#share .s2-grid #enviar[data-channel=kakao] svg{fill:#191919}
+#s2-band{background:#1fb35a}
+#s2-band svg{fill:white}
+#s2-copy{background:#4f5f7d}
+#share .s2-grid a:active{transform:scale(.97)}
+#share .s2-help{position:absolute;bottom:calc(100% + 6px);left:10px;right:10px;max-width:440px;box-sizing:border-box;background:#142241;border-radius:16px;padding:14px 16px;box-shadow:0 0 24px #0009;text-align:center}
+#share .s2-help p{padding-right:20px;font-size:15px;line-height:1.25}
+#share .s2-help input{box-sizing:border-box;width:100%;height:38px;background:#fff;color:#182a41;font-size:16px;user-select:text;-webkit-user-select:text;border:0;border-radius:8px;padding:0 8px}
+#share .s2-help button{height:42px;width:auto;line-height:1.1;margin-top:8px;padding:0 14px;border:0;border-radius:12px;color:white;background:#137850;font-size:16px;font-weight:700;cursor:pointer}
+#share .s2-help button:last-child{position:absolute;top:0;right:0;height:38px;padding:0;width:38px;background:transparent;font-size:26px;margin:0}
+@media(max-width:350px),(max-height:640px){
+  #share{padding:12px 10px calc(12px + env(safe-area-inset-bottom))}
+  #share .row.s2-grid{gap:8px}
+  #share.on.ok .row.s2-grid a{height:51px;font-size:15px;gap:5px}
+  #share .b p{margin-bottom:9px;font-size:15px;line-height:1.27}
+}
+@media(max-height:450px){#share .b p{font-size:14px;line-height:1.05}#share{max-height:95vh;overflow:auto}#share .s2-help{position:static;margin-top:6px}#share .s2-help button:last-child{top:2px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<div id="load">🎄</div>
+<p class="t" id="intro"></p>
+<div id="lpform"><p>Направи новогодишна изненада <b>с твоето име</b> 🎆</p><input id="nome2" maxlength="32" placeholder="Напиши името си тук" autocomplete="given-name" enterkeyhint="go"><a id="ver2" href="/x28/sua/">Направи изненада ✨</a></div>
+<div id="ring"><i></i></div>
+<div id="hint"><span>Докосни звездата ✨</span></div>
+<div class="t" id="msg"><h1>Честита Нова година 2027!</h1><p class="m">Лельо Катя Нека Новата година донесе здраве, щастие и успех!</p><p>с обич,</p></div>
+<section id="share"><div>
+  <div class="a">
+    <p>💙 Изпрати с твоето име</p>
+    <div class="name-pointers" aria-hidden="true">👇👇👇👇</div>
+    <div class="name-fields"><input id="nome" maxlength="32" placeholder="👉 Твоето име тук" autocomplete="given-name" enterkeyhint="go">
+    <a id="ver" href="sua/">👉 ОК</a></div>
+  </div>
+  <div class="b">
+    <p>Тази картичка е твоя 🎄<br>Изпрати я на групи, приятели и близки 👇</p>
+    <div class="row"><a id="enviar" href="whatsapp://send" data-action="share/whatsapp/share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.52 3.45A11.85 11.85 0 0 0 1.88 17.73L.2 23.85l6.26-1.64a11.85 11.85 0 0 0 14.06-18.76zm-8.4 18.02a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.71.97 1-3.62-.24-.38a9.84 9.84 0 1 1 8.34 4.62zm5.4-7.37c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-1.75-.87-2.89-1.56-4.05-3.54-.3-.51.3-.47.88-1.59.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.1 4.5 1.9.82 2.64.89 3.59.75.58-.09 1.76-.72 2.01-1.42.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>WhatsApp</a><a id="face" href="https://www.facebook.com/sharer/sharer.php" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M24 12a12 12 0 1 0-13.875 11.854v-8.385H7.078V12h3.047V9.356c0-3.007 1.792-4.669 4.533-4.669 1.313 0 2.686.235 2.686.235v2.953H15.83c-1.49 0-1.955.925-1.955 1.874V12h3.328l-.532 3.469h-2.796v8.385A12.002 12.002 0 0 0 24 12z"/></svg>Facebook</a></div>
+  </div>
+</div></section>
+<script data-cfasync="false">// ES5, included only in the participating folders. s2 = number of buttons,
+// chain origin (page, old invitation, returning owner), generation (3+ capped),
+// incoming button (n for root), original French layout (f/c) or x elsewhere.
+window.estrelaWA = (function () {
+  var path = location.pathname, base = path.split('/')[1], qs = location.search;
+  var orders = {"x2":"wmsf","x6":"wmsf","x28":"vmwf","x30":"wmsf","x31":"vwmf","x32":"mwvf","x33":"mcsf","x34":"wmsf","x35":"wmsf","x36":"wcsf"};
+  if (!Object.prototype.hasOwnProperty.call(orders,base)) return null;
+  var korean = base === 'x8' || base === 'x8a';
+  var labels = {w:'WhatsApp',m:'Messenger',s:'SMS',v:'Viber',f:'Facebook',k:'카카오톡',b:'밴드',c:korean ? '링크 복사' : ''};
+  // Korean (16/12): KakaoTalk, Naver BAND (35+ group app), copy link, Facebook. Event names stay ASCII.
+  var names = {k:'kakao',b:'band',c:'copy'};
+  var icons = {
+    "m": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path fill-rule=\"evenodd\" d=\"M12 1C5.8 1 1 5.35 1 11.28c0 3.12 1.3 5.8 3.61 7.7l.26 3.54c.04.58.65.93 1.18.65l3.67-2.01c.72.15 1.5.23 2.28.23 6.2 0 11-4.32 11-10.11S18.2 1 12 1ZM4.7 14.3l5.1-6.02a1.06 1.06 0 011.42-.17l3.14 2.23 4.64-2.7c.5-.28.75.1.46.49l-4.82 6.05a1.12 1.12 0 01-1.47.19l-3.32-2.37-4.8 2.74c-.45.22-.63-.11-.35-.44Z\"/></svg>",
+    "s": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M12 3C6.48 3 2 6.92 2 11.75c0 2.6 1.3 4.93 3.36 6.53-.12 1.1-.57 2.32-1.6 3.4-.2.21-.04.56.25.53 2.1-.2 3.75-.97 4.86-1.8 1 .27 2.06.42 3.13.42 5.52 0 10-3.92 10-8.08C22 6.92 17.52 3 12 3z\"/></svg>",
+    "b": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><path d=\"M5 2.5h6.2c3.4 0 5.4 1.7 5.4 4.4 0 1.6-.8 2.9-2.2 3.6 2.1.6 3.4 2.2 3.4 4.4 0 3.3-2.4 5.6-6.3 5.6H5zm3.4 3v4.3h2.5c1.4 0 2.3-.8 2.3-2.2 0-1.3-.9-2.1-2.3-2.1zm0 7.2v4.9h2.9c1.7 0 2.7-.9 2.7-2.5s-1-2.4-2.8-2.4z\"/></svg>",
+    "c": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\"><path d=\"M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6\"/><path d=\"M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2\"/></g></svg>",
+    "v": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\"><g fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.65\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 18.5C2.7 17.5 2 14.3 2 10.4 2 3.6 5.2 2 12 2s10 1.6 10 8.4c0 7.2-2.9 8.8-11.8 8.8l-4.1 3.1Z\"/><path d=\"M13 5.4a5.2 5.2 0 0 1 5.1 5.2m-5-2.6a2.7 2.7 0 0 1 2.5 2.6\"/></g><path d=\"M7 6.1c.65-.7 1.39-.9 1.94-.22l1.53 2.17c.5.68-.38 1.21-.79 1.6.48 1.48 1.76 2.61 3.19 3.22.63-.58 1.1-1.25 1.79-.76l1.95 1.45c1.03.8-.58 2.69-1.75 2.67-3.21-.05-8.67-5.17-8.75-8.47-.02-.61.26-1.14.89-1.66Z\"/></svg>"
+};
+  var words = {"x6": ["If %s doesn’t open, copy this link and paste it into your message.", "Copy link", "Link copied", "Close"],
+    "x28": ["Ако приложението %s не се отвори, копирай връзката и я постави в съобщението си.", "Копирай връзката", "Връзката е копирана", "Затвори"],
+    "x30": ["Jika aplikasi %s tidak terbuka, salin pautan dan tampalkannya dalam mesej awak.", "Salin pautan", "Pautan disalin", "Tutup"],
+    "x31": ["Якщо застосунок %s не відкривається, скопіюй посилання та встав його у своє повідомлення.", "Скопіювати посилання", "Посилання скопійовано", "Закрити"],
+    "x32": ["თუ %s აპი არ გაიხსნა, დააკოპირე ბმული და ჩასვი შეტყობინებაში.", "ბმულის კოპირება", "ბმული დაკოპირებულია", "დახურვა"],
+    "x33": ["Nếu ứng dụng %s không mở, hãy sao chép liên kết rồi dán vào tin nhắn.", "Sao chép liên kết", "Đã sao chép liên kết", "Đóng"],
+    "x34": ["Jika aplikasi %s tidak terbuka, salin tautannya lalu tempel ke pesanmu.", "Salin tautan", "Tautan disalin", "Tutup"],
+    "x35": ["Se o %s não abrir, copie o link e cole na sua mensagem.", "Copiar link", "Link copiado", "Fechar"],
+    "x36": ["%s uygulaması açılmazsa bağlantıyı kopyalayıp mesajına yapıştır.", "Bağlantıyı kopyala", "Bağlantı kopyalandı", "Kapat"],
+    "x2": ["Si %s ne s’ouvre pas, copiez le lien et collez-le dans votre message.", "Copier le lien", "Lien copié", "Fermer"],
+    "x3": ["Jeśli %s się nie otworzy, skopiuj link i wklej go do wiadomości.", "Kopiuj link", "Skopiowano", "Zamknij"],
+    "x7": ["Dacă %s nu se deschide, copiază linkul și lipește-l în mesaj.", "Copiază linkul", "Link copiat", "Închide"],
+    "x10": ["Ako se %s ne otvori, kopiraj poveznicu i zalijepi je u poruku.", "Kopiraj poveznicu", "Kopirano", "Zatvori"],
+    "x11": ["Hvis %s ikke åbner, kan du kopiere linket og indsætte det i din besked.", "Kopiér link", "Link kopieret", "Luk"],
+    "x14": ["Αν δεν ανοίξει το %s, αντίγραψε τον σύνδεσμο και επικόλλησέ τον στο μήνυμά σου.", "Αντιγραφή συνδέσμου", "Αντιγράφηκε", "Κλείσιμο"],
+    "x15": ["Ha nem nyílik meg a(z) %s, másold ki a linket, és illeszd be az üzenetedbe.", "Link másolása", "Link kimásolva", "Bezárás"],
+    "x16": ["Hvis %s ikke åpnes, kan du kopiere lenken og lime den inn i meldingen.", "Kopier lenke", "Lenken er kopiert", "Lukk"],
+    "x17": ["Om %s inte öppnas kan du kopiera länken och klistra in den i ditt meddelande.", "Kopiera länk", "Länken kopierad", "Stäng"],
+    "x8": ["%s 앱이 열리지 않으면 링크를 복사해서 메시지에 붙여 넣으세요.", "링크 복사", "복사했어요", "닫기"],
+    "x24": ["Kui rakendus %s ei avane, kopeeri link ja kleebi see sõnumisse.", "Kopeeri link", "Link kopeeritud", "Sulge"],
+    "x25": ["Ja lietotne %s neatveras, nokopē saiti un ielīmē to savā ziņā.", "Kopē saiti", "Saite nokopēta", "Aizvērt"],
+    "x26": ["Jei programėlė %s neatsidaro, nukopijuok nuorodą ir įklijuok ją į žinutę.", "Kopijuoti nuorodą", "Nuoroda nukopijuota", "Uždaryti"],
+    "x27": ["Če se aplikacija %s ne odpre, kopiraj povezavo in jo prilepi v sporočilo.", "Kopiraj povezavo", "Povezava je kopirana", "Zapri"],
+    "x20": ["If %s doesn’t open, copy this link and paste it into your message.", "Copy link", "Link copied", "Close"]}[korean ? 'x8' : base];
+  if (!korean) labels.c = words[1];
+  var french = base === 'x2';
+  function one(k) {
+    var pairs = qs.slice(1).split('&').filter(function (s) { return s.split('=')[0] === k; });
+    return pairs.length === 1 ? pairs[0].slice(k.length + 1) : '';
+  }
+  var lite = path === '/' + base + '/lite.html';
+  var owner = /\/sua\/(index\.html)?$/.test(path) || (lite && one('owner') === '1');
+  var qa = one('qa') === '1' || !!navigator.webdriver;
+  var qaParam = qa ? '&qa=1' : '';
+  var forced = qa && french && /^[ab]$/.test(one('arm')) ? one('arm') : '';
+  var region = qa && french && /^(ca|fr)$/.test(one('market')) ? one('market') : '';
+  var prefix = 'estrela_s2_' + base + '_' + (qa ? 'qa_'+forced+'_'+region+'_' : '');
+  var code = one('s2'), old = one('w1');
+  function order(tag) { return tag[0] === '2' ? 'wf' : tag[4] === 'c' ? 'mswf' : orders[base]; }
+  function valid(s) {
+    return typeof s === 'string' && /^[24][por](0n|[123][wmsvfkbc])[fcx]$/.test(s) &&
+      (french ? s[4] !== 'x' : s[4] === 'x' && s[0] === '4') &&
+      (s[2] === '0' || order(s).indexOf(s[3]) !== -1);
+  }
+  var inbound = !owner && valid(code) && code[2] !== '0' ? code : '';
+  var legacy = !owner && !inbound && /^(a[po][123][wf]|b[po][123]w)$/.test(old) ? old : '';
+  var current = owner && valid(code) ? code : inbound;
+  var redirecting = false, clicked = false;
+  function storage(k, v) {
+    try {
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+    } catch (e) {
+      try {
+        if (v === undefined) return sessionStorage.getItem(k);
+        sessionStorage.setItem(k, v);
+      } catch (ignored) {}
+    }
+    return null;
+  }
+  function ls(k, v) { return storage(qa ? prefix + k : k, v); }
+  var market = !french ? 'x' : region ? region[0] : /-CA$/i.test(navigator.language || '') ? 'c' : 'f';
+  // Same /x2/ URL for the two French campaigns. Keep the layout of the original
+  // sender down the entire chain and never block a form submission on this GET.
+  if (french && !current && !region) {
+    try {
+      var req = new XMLHttpRequest();
+      req.open('GET','/x2/share-region.php',true);
+      req.onload = function () { if (req.status === 200 && /^[cf]$/.test(req.responseText)) market = req.responseText; };
+      req.send();
+    } catch (ignored) {}
+  }
+  function draw(origin) {
+    var count = !french ? '4' : forced ? (forced === 'a' ? '2':'4') : '4';
+    return count + origin + '0n' + market;
+  }
+  function extra() { return qaParam + (forced ? '&arm='+forced : '') + (region ? '&market='+region : ''); }
+  function prepare(named, repeat) {
+    var saved = storage(prefix + 'owner');
+    current = repeat ? (valid(saved) ? saved : draw('r')) : (named && inbound) || draw(named ? 'o' : 'p');
+    storage(prefix + 'owner',current);
+    return '&s2=' + current + extra();
+  }
+  function telemetry(e) {
+    var result = legacy && (e === 'view_friend' || e === 'created') ? '&w1='+legacy : '';
+    var tag = e === 'view_friend' ? inbound : current;
+    if (!tag || !/^(view_friend|created|share_(whatsapp|facebook|messenger|viber|sms|kakao|band|copy))$/.test(e)) return result;
+    result += '&s2='+tag;
+    if (e.indexOf('share_') === 0 && !clicked && !storage(prefix+'clicked')) {
+      clicked = true;
+      storage(prefix+'clicked','1');
+      result += '&sfirst=1';
+    }
+    return result;
+  }
+  function suffix(channel,link) {
+    return (link.indexOf('?') < 0 ? '?' : '&')+'s2='+current.slice(0,2)+Math.min(3,Number(current[2])+1)+channel+current[4]+qaParam+(french && one('nlg') === 'be' ? '&nlv=be' : '');
+  }
+  function bind(link,text,mobile,ev) {
+    if (!current) prepare(false,true);
+    var wa = document.getElementById('enviar'), fb = document.getElementById('face'), row = wa.parentNode;
+    var grid = current[0] === '4', timer, helper;
+    function clear() {
+      clearTimeout(timer);
+      if (helper) { helper.parentNode.removeChild(helper); helper = null; }
+    }
+    function help(url,label) {
+      clear();
+      if (document.hidden) return;
+      helper = document.createElement('div');
+      helper.className = 's2-help';
+      var h = document.createElement('p'), field = document.createElement('input');
+      var copy = document.createElement('button'), close = document.createElement('button');
+      h.textContent = words[0].replace('%s',label);
+      field.value = url;
+      field.readOnly = true;
+      field.setAttribute('aria-label',words[1]);
+      field.onclick = function () { field.select(); };
+      copy.type = close.type = 'button';
+      copy.textContent = words[1];
+      close.textContent = '×';
+      close.setAttribute('aria-label',words[3]);
+      close.onclick = clear;
+      function copied() { copy.textContent = words[2]; }
+      function select() {
+        field.focus(); field.select();
+        try { if (document.execCommand('copy')) copied(); } catch (ignored) {}
+      }
+      copy.onclick = function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(copied,select);
+        else select();
+      };
+      helper.appendChild(h);helper.appendChild(field);helper.appendChild(copy);helper.appendChild(close);
+      row.parentNode.appendChild(helper);
+    }
+    document.addEventListener('visibilitychange',function () { if (document.hidden) clear(); });
+    window.addEventListener('pagehide',clear);
+    if (grid) row.classList.add('s2-grid');
+    if (!/[wk]/.test(order(current)) && wa.parentNode) wa.parentNode.removeChild(wa);
+    order(current).split('').forEach(function (k) {
+      var a = k === 'w' || k === 'k' ? wa : k === 'f' ? fb : document.createElement('a');
+      var url = link + suffix(k,link), encoded = encodeURIComponent(url), message = encodeURIComponent(text+'\n'+url);
+      var name = names[k] || labels[k].toLowerCase();
+      if (k === 'k') { var svg = a.querySelector('svg'); a.innerHTML = (svg ? svg.outerHTML : '')+'<span>'+labels[k]+'</span>'; a.href = url; }
+      if (k !== 'w' && k !== 'f' && k !== 'k') {
+        a.id = 's2-'+name;
+        a.innerHTML = icons[k]+'<span>'+labels[k]+'</span>';
+      }
+      a.setAttribute('data-channel',name);
+      if (k === 'w') a.href = (mobile ? 'whatsapp://send?text=' : 'https://api.whatsapp.com/send?text=')+message;
+      if (k === 'f') a.href = 'https://www.facebook.com/sharer/sharer.php?u='+encoded;
+      if (k === 'm') a.href = 'fb-messenger://share?link='+encoded;
+      if (k === 'v') a.href = 'viber://forward?text='+message;
+      if (k === 'b') a.href = mobile ? 'bandapp://create/post?text='+message+'&route=plantasdecasas.com' : 'https://band.us/plugin/share?body='+message+'&route=plantasdecasas.com';
+      if (k === 'c') a.href = url;
+      if (k === 's') a.href = (/iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) ? 'sms:&body=' : 'sms:?body=')+message;
+      a.addEventListener('click',function (e) {
+        clear();
+        ev('share_'+name);
+        if (k === 'k') {
+          // No Kakao SDK on phones: its free quota (30,000 a day) ran out on 15/12. The phone's share sheet has KakaoTalk.
+          e.preventDefault();
+          if (mobile && navigator.share) { navigator.share({text:text,url:url}).catch(function () {}); return; }
+          // 95% of Korean visits are KakaoTalk's own in-app browser on Android (no share sheet): hand the text to the
+          // KakaoTalk app through an Android intent (no API, no quota). If nothing opens, the copy box shows up.
+          if (/Android/i.test(navigator.userAgent)) {
+            // Measure it: the page going to the background within 3 s means KakaoTalk opened (share_kakaook);
+            // still on screen after 1.8 s means it did not (share_kakaofail, then the copy box).
+            var t0 = Date.now(), seen = false;
+            document.addEventListener('visibilitychange', function () {
+              if (document.hidden && !seen && Date.now() - t0 < 3000) { seen = true; ev('share_kakaook'); }
+            });
+            location.href = 'intent:#Intent;action=android.intent.action.SEND;type=text/plain;S.android.intent.extra.TEXT='+encodeURIComponent(text+'\n'+url)+';package=com.kakao.talk;end';
+            timer = setTimeout(function () { if (!seen) { seen = true; ev('share_kakaofail'); } help(url,labels[k]); },1800);
+            return;
+          }
+          try { if (window.Kakao && window.L && L.kakao) { if (!Kakao.isInitialized()) Kakao.init(L.kakao); Kakao.Share.sendScrap({requestUrl:url}); return; } } catch (ignored) {}
+          help(url,labels[k]); return;
+        }
+        if (k === 'c') {
+          e.preventDefault();
+          var span = a.querySelector('span'), done = function () { span.textContent = words[2]; setTimeout(function () { span.textContent = labels.c; },2500); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text+'\n'+url).then(done,function () { help(url,labels.c); });
+          else help(url,labels.c);
+          return;
+        }
+        if (k === 'f' || (!mobile && k === 'w')) return;
+        if (!mobile) { e.preventDefault(); help(url,labels[k]); return; }
+        // A custom URL can fail silently in an in-app browser. Keep the exact
+        // tagged link usable without guessing whether the message was sent.
+        timer = setTimeout(function () { help(url,labels[k]); },1800);
+      });
+      row.appendChild(a);
+    });
+  }
+  function fallback() {
+    if (redirecting) return;
+    redirecting = true;
+    var part = path.split('/')[2] || '';
+    var name = owner ? one('n') : one('de') || (/\.(php|html)$/.test(part) ? '' : part);
+    var src = /[?&]d=meta\b/.test(qs) ? '&d=meta' :
+      /[?&]d=banner\b/.test(qs) || /^https?:\/\/([^/]+\.)?statusimagens\.com\//.test(document.referrer) ? '&d=banner' :
+      /[?&]fbclid=/.test(qs) ? '&d=fb' : '';
+    location.replace('/'+base+'/lite.html?de='+name.replace(/&/g,'%26')+((/[?&]pm=\d{10}[ct](?=&|$)/.exec(location.search)||[''])[0].replace('?','&'))+
+      (owner ? '&owner=1' : '')+(current ? '&s2='+current : legacy ? '&w1='+legacy : '')+src+extra()+
+      (base === 'x20' && /^x8?$/.test(one('l')) ? '&l='+one('l') : '')+
+      (base === 'x17' && one('l') === 'x13' ? '&l=x13' : '')+
+      (french && one('nlg') === 'be' ? '&nlg=be' : french && one('nlv') === 'be' ? '&nlv=be' : ''));
+  }
+  return {owner:owner,ls:ls,prepare:prepare,telemetry:telemetry,bind:bind,fallback:fallback};
+})();
+
+var toLite=window.estrelaWA.fallback;window.addEventListener('error',function(){if(!document.body.classList.contains('go'))toLite()},true)</script>
+<script data-cfasync="false">window.L={"intro_suffix": "има новогодишна изненада за теб 🎆", "intro_noname": "Запали новогодишната елха 🎆", "hint_gift": "Докосни подаръка 🎁", "hint_star_lp": "или докосни звездата ✨", "tag_from": "От:", "tag_foryou": "За теб", "sky_default": "Честита Нова година 2027", "wa_text": "Имам новогодишна изненада за теб 🎆\nДокосни звездата 👇", "g": "estrela-bg-pc"}</script>
+<script data-cfasync="false" type="module" src="/x/estreia-20261218.js?wt=1&s2=1&v=72&ess=1"></script>
+<script data-cfasync="false" nomodule>toLite()</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"3cd7f6b240b6425c92bfdf142cf5bb18","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
